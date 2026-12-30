@@ -52,7 +52,7 @@ h3{font-size:16px;font-weight:700;margin:26px 0 8px}
 .nm em{font-style:normal;font-size:13px;line-height:22px;padding:0 8px;border-radius:7px;background:var(--ink);color:var(--bg)}
 .am{font-weight:600;margin-top:2px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.how{min-height:44px;color:var(--mut);font-size:14px;text-align:left}
-.st{color:var(--mut);font-size:15px;margin-top:4px}.st li{padding:2px 0}
+.st{color:var(--mut);font-size:15px;margin-top:4px}.st li{padding:2px 0 2px 22px;position:relative;counter-increment:s}.st{counter-reset:s}.st li::before{content:counter(s) ".";position:absolute;left:0;font-weight:600}.one{color:var(--mut);font-size:15px}
 .ck{display:flex;gap:6px;margin-left:auto}.ck button{height:44px;padding:0 13px;border-radius:13px;background:var(--tile);font-size:15px;font-weight:600;color:var(--mut);white-space:nowrap}
 .ck .on[data-v="1"]{background:var(--ink);color:var(--bg)}.ck .on[data-v="2"]{background:#e08a00;color:#1c1100}
 .tl .rec{background:var(--recb);border:3px double var(--rec);border-radius:16px;padding:12px;margin:6px 0}.rec+li{border-top:0}.rec .nm,.rec time{color:var(--rec)}.rec .ck button:not(.on){background:var(--bg)}
@@ -93,7 +93,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 {
 const P = window.Plan, { md, iso, dow, DOW, SUBJ } = P, $ = s => document.querySelector(s);
 const h = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === typeof d && !Array.isArray(v) ? v : d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('저장하지 못했어요. 기기 저장 공간을 확인해 주세요.'); return false; } };
 // 새벽 4시까지는 전날로 본다 (학습 노트와 같다)
 const now = () => new Date(Date.now() - 4 * 36e5), realToday = () => { const d = now(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
@@ -106,7 +106,7 @@ const clampDay = x => Math.min(Math.max(x, p.S), p.CS);
 const started = () => T >= p.S;
 const weekRec = x => (rec.주차 || {})[p.weekInfo(p.week(x)).key] || {};
 const canCheck = b => !b.quiet && b.id !== 'school';
-const val = (x, id) => { const m = marks[iso(x)] || {}; return id in m ? m[id] : (((rec.날짜 || {})[iso(x)] || {}).한것 || []).includes(id) ? 1 : 0; };
+const val = (x, id) => { const m = Object(marks[iso(x)]); return id in m ? m[id] : (((rec.날짜 || {})[iso(x)] || {}).한것 || []).includes(id) ? 1 : 0; };
 function amount(x, b) {
   const own = (((rec.날짜 || {})[iso(x)] || {}).분량 || {})[b.id]; if (own) return own;
   if (b.weekly) return '';
@@ -125,15 +125,15 @@ const mm = t => { const [a, b] = t.split(':').map(Number); return a * 60 + b; };
 
 function changed(x) {
   const u = rec.갱신; if (!u || x !== T || u.때.slice(0, 10) !== iso(T)) return '';
-  return u.내용 && u.내용.length ? `<div class="tile"><b>오늘 아침에 바뀐 것</b><ul>${u.내용.map(t => `<li>${h(t)}</li>`).join('')}</ul></div>` : '';
+  return u.내용 && u.내용.length ? `<div class="tile"><b>오늘 바뀐 것</b><ul>${u.내용.map(t => `<li>${h(t)}</li>`).join('')}</ul></div>` : '';
 }
 function dayView() {
   if (!started() && X < p.S) return prepView();
   const bs = p.blocks(X), k = p.kind(X), d = new Date(), t = d.getHours() * 60 + d.getMinutes(), ev = p.events.filter(e => e.x === X), memo = (marks[iso(X)] || {}).메모 || '', r = (rec.날짜 || {})[iso(X)] || {};
   const rows = bs.map(b => {
-    const s = subjOf(b), v = val(X, b.id), a = amount(X, b), key = iso(X) + b.id, on = open.has(key), live = X === T && b.end && t >= mm(b.at) && t < (mm(b.end) || 1440), how = b.steps.length && !(b.quiet && b.id !== 'buf'), ck = canCheck(b) && X <= T;
+    const s = subjOf(b), v = val(X, b.id), a = amount(X, b), key = iso(X) + b.id, on = open.has(key), live = X === T && b.end && t >= mm(b.at) && t < (mm(b.end) || 1440), one = b.steps.length === 1 && !(b.quiet && b.id !== 'buf'), how = b.steps.length > 1, ck = canCheck(b) && X <= T;
     return `<li class="${[s, b.recall && !b.weekly ? 'rec' : '', b.quiet ? 'q' : '', v === 1 ? 'done' : ''].join(' ')}"><time>${b.at}${b.end && !b.quiet ? `<small>~${b.end}</small>` : ''}</time>
-<div><p class="nm">${s ? `<span class="tag">${h(b.name)}</span>` : h(b.name)}${live && !b.quiet ? '<em>지금</em>' : ''}</p>${a ? `<p class="am">${h(a)}</p>` : ''}${how || ck ? `<div class="row">${how ? `<button class="how" data-open="${key}" aria-expanded="${on}">${on ? '접기' : '하는 순서 보기'}</button>` : ''}${ck ? `<div class="ck" data-id="${b.id}"><button data-v="1" class="${v === 1 ? 'on' : ''}" aria-pressed="${v === 1}">다 함</button><button data-v="2" class="${v === 2 ? 'on' : ''}" aria-pressed="${v === 2}">남음</button></div>` : ''}</div>` : ''}${how && on ? `<ol class="st">${b.steps.map(z => `<li>${h(z)}</li>`).join('')}</ol>` : ''}</div></li>`;
+<div><p class="nm">${s ? `<span class="tag">${h(b.name)}</span>` : h(b.name)}${live && !b.quiet ? '<em>지금</em>' : ''}</p>${a ? `<p class="am">${h(a)}</p>` : ''}${one ? `<p class="one">${h(b.steps[0])}</p>` : ''}${how || ck ? `<div class="row">${how ? `<button class="how" data-open="${key}" aria-expanded="${on}">${on ? '접기' : '하는 순서 보기'}</button>` : ''}${ck ? `<div class="ck" data-id="${b.id}"><button data-v="1" class="${v === 1 ? 'on' : ''}" aria-pressed="${v === 1}">다 함</button><button data-v="2" class="${v === 2 ? 'on' : ''}" aria-pressed="${v === 2}">남음</button></div>` : ''}</div>` : ''}${how && on ? `<ol class="st">${b.steps.map(z => `<li>${h(z)}</li>`).join('')}</ol>` : ''}</div></li>`;
   }).join('');
   const wk = p.weekInfo(p.week(X)), amt = amounts(wk), next = p.events.filter(e => e.x > X).slice(0, 3);
   return `<div class="head"><h2>${md(X)} ${DOW[dow(X)]}요일<small>${wk.w}주차</small></h2><div class="arr"><button data-go="-1" aria-label="전날"${X <= p.S ? ' disabled' : ''}>‹</button>${X !== T && started() ? '<button data-go="0">오늘</button>' : ''}<button data-go="1" aria-label="다음 날"${X >= p.CS ? ' disabled' : ''}>›</button></div></div>
@@ -182,13 +182,20 @@ function draw(keep) {
   const u = rec.갱신; $('#foot').textContent = (u ? 'Claude가 ' + md(P.n(u.때.slice(0, 10))) + ' ' + u.때.slice(11, 16) + '에 마지막으로 확인했어요. ' : '') + '시각은 제안이에요. 백지 복습과 잠자는 시각만 지키고, 나머지는 밀려도 순서대로 이어 가면 돼요.';
 }
 function use(text) {
-  if (text === raw) return; const r = JSON.parse(text); if (!r.설정) throw 0;
-  const first = !p; raw = text; rec = r; p = P.make(r.설정); months = p.months(); if (first) home();
-  if (document.activeElement && document.activeElement.id === 'memo') return; draw(!first);
+  if (text === raw) return; const r = JSON.parse(text); if (!r || !r.설정 || !r.설정.start || !r.주차) throw 0;
+  const np = P.make(r.설정), nm = np.months(); if (!np.blocks(np.S).length) throw 0;
+  const first = !p; raw = text; rec = r; p = np; months = nm; if (first) home(); else { W = Math.min(W, p.lastWeek); M = Math.min(M, months.length - 1); if (started()) X = clampDay(X); }
+  if (typing()) { late = true; return; } draw(!first);
+}
+let late = false; const typing = () => !!document.activeElement && document.activeElement.id === 'memo';
+// 계획은 새것인데 앱이 옛것이면 날짜가 틀릴 수 있어서 다시 연다. 되풀이하지 않게 5분에 한 번만
+function sameApp() {
+  if (!rec.앱 || !P.version || rec.앱 === P.version || typing()) return; const t = +sessionStorage.getItem('study-plan-reload') || 0;
+  if (Date.now() - t < 3e5) return; sessionStorage.setItem('study-plan-reload', Date.now()); location.reload();
 }
 function home() { T = realToday(); X = T < p.S ? T : clampDay(T); W = Math.max(1, Math.min(p.week(clampDay(T)), p.lastWeek)); const i = months.findIndex(m => m.key === iso(clampDay(T)).slice(0, 7)); M = i < 0 ? 0 : i; }
 async function refresh() {
-  try { const r = await fetch('plan.json', { cache: 'no-cache' }); if (!r.ok) throw 0; const t = await r.text(); use(t); try { localStorage.setItem('study-plan-last', t); } catch {} }
+  try { const r = await fetch('plan.json', { cache: 'no-cache' }); if (!r.ok) throw 0; const t = await r.text(); use(t); try { localStorage.setItem('study-plan-last', t); } catch {} try { sameApp(); } catch {} }
   catch { if (!p) $('#main').innerHTML = '<p class="tile">계획을 불러오지 못했어요. 인터넷을 켜고 앱을 다시 열어 주세요.</p>'; }
 }
 let tt; const toast = s => { const e = $('#toast'); e.textContent = s; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, 2800); };
@@ -218,7 +225,11 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => { if (e.target.id !== 'memo') return; const k = iso(X), next = { ...marks, [k]: { ...marks[k], 메모: e.target.value } }; if (save('study-plan-marks', next)) marks = next; });
 const wake = () => { if (document.hidden || !p) return; if (realToday() !== T) { home(); tab = 'day'; draw(); } refresh(); };
 document.addEventListener('visibilitychange', wake); addEventListener('online', refresh);
-setInterval(() => { if (!document.hidden && p && document.activeElement.id !== 'memo') { if (realToday() !== T) wake(); else if (tab === 'day' && X === T) draw(true); } }, 60000);
+// "지금" 표시는 칸이 바뀔 때만 다시 그린다. 매분 그리면 스크롤이 끊긴다
+let mark = ''; const live = () => { const d = new Date(), t = d.getHours() * 60 + d.getMinutes(), b = p.blocks(T).find(b => b.end && t >= mm(b.at) && t < (mm(b.end) || 1440)); return b ? b.id : ''; };
+setInterval(() => { if (document.hidden || !p || typing()) return; if (realToday() !== T) return wake(); const m = live(); if (late || (m !== mark && tab === 'day' && X === T)) { late = false; draw(true); } mark = m; }, 20000);
+// 다른 창에서 표시한 것을 받아 온다. 그러지 않으면 서로 덮어쓴다
+addEventListener('storage', e => { if (e.key === 'study-plan-marks') marks = load('study-plan-marks', {}); else if (e.key === 'study-plan-got') got = load('study-plan-got', {}); else return; if (!typing()) draw(true); });
 const th = load('study-plan-theme', ''); if (th) document.documentElement.dataset.theme = th;
 try { const t = localStorage.getItem('study-plan-last'); if (t) use(t); } catch {}
 refresh();

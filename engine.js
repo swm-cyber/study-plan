@@ -138,7 +138,7 @@
       const add = (id, at, min, name, steps, o) => out.push(Object.assign({ id, at: clock(at), end: min ? clock(at + min) : '', min: min || 0, name, steps: steps || [] }, o));
       if (k === 'after' || k === 'prep' || k === 'off') return out;
       if (k === 'csat') {
-        add('exam', 520, 0, '수능', ['과목마다 시험 전 운영 카드 한 장만 읽고 가방에 넣기', '카드에 정한 순서와 넘기기 기준대로', '쉬는 시간에 답 맞춰 보지 않기', '4교시 한국사도 꼭 응시하기. 안 보면 성적 전체가 무효']);
+        add('exam', 520, 0, '수능', ['과목마다 시험 전 운영 카드 한 장만 읽고 가방에 넣기', '4교시 앞에서는 통합사회와 통합과학 카드 두 장', '카드에 정한 순서와 넘기기 기준대로', '쉬는 시간에 답 맞춰 보지 않기', '4교시 한국사도 꼭 응시하기. 안 보면 성적 전체가 무효']);
         return out;
       }
       const shift = st0 - 450; // 시작 시각을 바꾸면 하루 전체가 함께 움직인다
@@ -190,11 +190,14 @@
       }
       let kb = korBlock(x);
       const alone = x < subjStart.math;
+      const talk = '인강을 들었으면 책을 덮고 배운 것을 AI에게 먼저 말하기 5~10분. 시간이 모자라면 이것부터 빼기', learn = x < D21 && dow(x) !== 0 && k !== 'review';
+      if (learn) kb.steps.push(talk);
       if (k === 'review') kb = { name: '국어', steps: ['모의평가 해설 대조·교정'] };
       add('kor', 520 + shift, alone ? 200 : 100, kb.name, kb.steps, { subj: 'kor', weekly: kb.recall });
       const three = (s, at, min) => {
         if (x < subjStart[s]) return;
         const b = k === 'review' ? { name: SUBJ[s], steps: ['모의평가 정리', redo(s, x)].filter(Boolean) } : subjectBlock(s, x);
+        if (learn && s !== 'math') b.steps.push(talk);
         add(s, at + shift, min, b.name, b.steps, { subj: s, weekly: b.recall });
       };
       three('math', 640, 100);
@@ -209,7 +212,7 @@
       (c.extra || []).forEach(t => { if (dow(x) !== 0 && x >= n(t.시작) && x <= n(t.끝)) add(t.id, mins(t.시각) + shift, t.분, t.이름, t.할일, { subj: t.과목 }); });
       // 수학 강의: 사회를 시작하기 전에는 비어 있는 사회 자리, 그 뒤에는 저녁 60분. 수능 3주 전에 멈춘다
       const lec = dow(x) !== 0 && k !== 'review' && x >= subjStart.math && x < D21, eve = lec && x >= subjStart.soc;
-      const lecSteps = ['1.5배속. 문제는 멈추고 먼저 풀어 본 뒤 풀이 듣기', '못 푼 문제는 표시해 두고 다음 수학 시간에'];
+      const lecSteps = ['1.5배속으로 듣기. 문제가 나오면 멈추고 먼저 풀어 보기', '못 푼 문제는 표시해 두고 다음 수학 시간에 풀기', talk];
       if (lec) add('lec', (eve ? 1170 : 990) + shift, eve ? 60 : 90, '수학 강의', lecSteps, { subj: 'math' });
       buf((eve ? 1240 : 1170) + shift, eve ? 85 : 90);
       tail();
@@ -321,3 +324,5 @@
   root.Plan = { make, DEFAULTS, SUBJ, DOW, n, iso, dow, md, monday, clock, mins };
   if (typeof module !== 'undefined') module.exports = root.Plan;
 })(typeof window !== 'undefined' ? window : globalThis);
+
+window.Plan.version = 'a9a069b5';
