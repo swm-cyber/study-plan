@@ -325,4 +325,4 @@
   if (typeof module !== 'undefined') module.exports = root.Plan;
 })(typeof window !== 'undefined' ? window : globalThis);
 
-window.Plan.version = 'a9a069b5';
+window.Plan.version = '657c4717';
