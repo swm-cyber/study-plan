@@ -109,7 +109,7 @@
 
     function engBlock(x) {
       const i = idx(x), makeup = dow(x) === 6 && i <= 7 && rest.has(x - 1), d = makeup ? 5 : dow(x), w = week(x), g = stage(x); // makeup: 첫 주 금요일을 쉬면 토요일에 한다
-      if (i === 0) return { min: 60, steps: ['시작 진단: 단어 90개 25분, 문법 15분 (영어 지침서 부록 A·D)', '결과로 단어장 정하기, 부록 B 신호어를 단어 노트에 넣기'] };
+      if (i === 0) return { min: 60, steps: ['시작 진단: 단어 90개 25분, 문법 15분 (영어 지침서 부록 A·D)', '결과로 단어장과 문법 교재 정하기, 부록 B 신호어를 단어 노트에 넣기'] };
       if (i === 1) return { min: 60, steps: ['시작 진단: 평가원 듣기 한 회 25분', '고2 학력평가 10문항 35분 (18~24, 31, 32, 36번)'] };
       if (d === 0) return { min: 20, steps: ['주간 점검: 숫자 여섯 개'] };
       const wk = kind(x);
@@ -325,4 +325,4 @@
   if (typeof module !== 'undefined') module.exports = root.Plan;
 })(typeof window !== 'undefined' ? window : globalThis);
 
-window.Plan.version = '0b93ce1b';
+window.Plan.version = '326d24ec';
