@@ -21,7 +21,7 @@
     const S = n(c.start), CS = n(c.csat), JUN = n(c.june), AUG = n(c.aug), E2 = n(c.eng2);
     // 금·토·일에 시작하면 그 주말까지 1주차에 넣고, 2주차부터 월요일에 시작한다
     const sd = dow(S), base = (sd === 0 || sd >= 5) ? monday(S) + 7 : monday(S);
-    const subjStart = { kor: S, eng: S, math: base + 7, sci: base + 14, soc: base + 14 }; // 3주차에 과학과 사회를 같이 시작 (지침서는 사회 5주차)
+    const subjStart = { kor: S, eng: S, math: base + 7, sci: c.sciStart ? n(c.sciStart) : base + 14, soc: c.sciStart ? n(c.sciStart) : base + 14 }; // 과학과 사회는 같이 시작 (지침서는 과학 3주차, 사회 5주차)
     const E3 = monday(AUG) + 7;
     const D42 = CS - 42, D28 = CS - 28, D21 = CS - 21, D7 = CS - 7;
     // 쉬는 날: 그날은 아무것도 없고, 다음 날은 마지막으로 공부한 날에서 이어 간다
@@ -138,7 +138,7 @@
       const add = (id, at, min, name, steps, o) => out.push(Object.assign({ id, at: clock(at), end: min ? clock(at + min) : '', min: min || 0, name, steps: steps || [] }, o));
       if (k === 'after' || k === 'prep' || k === 'off') return out;
       if (k === 'csat') {
-        add('exam', 520, 0, '수능', ['과목마다 시험 전 운영 카드 한 장만 읽고 가방에 넣기', '카드에 정한 순서와 넘기기 기준대로', '쉬는 시간에 답 맞춰 보지 않기']);
+        add('exam', 520, 0, '수능', ['과목마다 시험 전 운영 카드 한 장만 읽고 가방에 넣기', '카드에 정한 순서와 넘기기 기준대로', '쉬는 시간에 답 맞춰 보지 않기', '4교시 한국사도 꼭 응시하기. 안 보면 성적 전체가 무효']);
         return out;
       }
       const shift = st0 - 450; // 시작 시각을 바꾸면 하루 전체가 함께 움직인다
@@ -162,6 +162,12 @@
       }
       am(); engAm(st0 + 40);
       const sch = school(x);
+      // 저녁 마무리 칸. 한국사 인강 기간의 평일에는 앞쪽에 한국사를 넣는다 (기록.json 설정의 history)
+      const buf = (at, min) => {
+        const hs = c.history, m = hs && k === 'week' && x >= n(hs.시작) && x <= n(hs.끝) ? hs.분 : 0;
+        if (m) add('his', at, m, '한국사 인강', ['30일 속성 인강 하루 치. 1.5배속', '백지 복습 시각에는 멈추기']);
+        add('buf', at + m, min - m, '남은 것 마무리', ['다 했으면 쉬기'], { quiet: true });
+      };
       if (sch) {
         const e = engBlock(x), home = mins(sch === 'half' ? sc.낮까지인날집 : sc.집), kb = korBlock(x);
         add('school', mins(sc.수업시작), mins(sch === 'half' ? sc.낮까지인날끝 : sc.수업끝) - mins(sc.수업시작), '학교', ['수업 시간은 임시예요'], { quiet: true });
@@ -170,7 +176,7 @@
           add('eng', home + 20, e.min, '영어', e.steps, { subj: 'eng' });
           add('kor', home + 80, 80, '국어', kb.steps, { subj: 'kor' });
           full('math', home + 170, 80); full('sci', home + 260, 80); full('soc', home + 390, 80);
-          add('buf', home + 480, 60, '남은 것 마무리', ['다 했으면 쉬기'], { quiet: true });
+          buf(home + 480, 60);
         } else {
           const m = mainSubj(x), rest = ['math', 'sci', 'soc'].filter(s => s !== m && x >= subjStart[s]);
           const re = rest.map(s => [redo(s, x), mockRedo(s, x) && '토요일 모의고사에서 적은 문제'].filter(Boolean).map(t => SUBJ[s] + ': ' + t.replace(' 다시 풀기', '')).join(', ')).filter(Boolean);
@@ -194,6 +200,8 @@
       three('math', 640, 100);
       const e = engBlock(x);
       if (e) add('eng', e.at ? mins(e.at) : 800 + shift, e.min, '영어', e.steps, { subj: 'eng', weekly: dow(x) === 0 || dow(x) === 6 });
+      // 과학을 시작하기 전 오후는 비워 두고, 국어와 수학이 밀렸을 때 쓴다
+      if (x >= subjStart.math && x < subjStart.sci && dow(x) !== 0 && !(c.extra || []).some(t => x >= n(t.시작) && x <= n(t.끝))) add('slack', 890 + shift, 90, '밀린 국어·수학 (없으면 쉬기)', [], { quiet: true });
       // 과학 양이 많아 개념완성이 끝날 때까지 과학을 길게, 사회를 짧게 (기록.json 설정의 sciLong)
       const long = c.sciLong && dow(x) !== 0 && x <= n(c.sciLong.끝) ? c.sciLong.더 : 0;
       three('sci', 890, 90 + long); three('soc', 990 + long, 90 - long);
@@ -203,7 +211,7 @@
       const lec = dow(x) !== 0 && k !== 'review' && x >= subjStart.math && x < D21, eve = lec && x >= subjStart.soc;
       const lecSteps = ['1.5배속. 문제는 멈추고 먼저 풀어 본 뒤 풀이 듣기', '못 푼 문제는 표시해 두고 다음 수학 시간에'];
       if (lec) add('lec', (eve ? 1170 : 990) + shift, eve ? 60 : 90, '수학 강의', lecSteps, { subj: 'math' });
-      add('buf', (eve ? 1240 : 1170) + shift, eve ? 85 : 90, '남은 것 마무리', ['다 했으면 쉬기'], { quiet: true });
+      buf((eve ? 1240 : 1170) + shift, eve ? 85 : 90);
       tail();
       return out;
     }
@@ -213,8 +221,8 @@
     const E = (x, t, big, tone) => { if (x >= S && x <= CS) ev.push({ x, date: iso(x), t, big, tone }); };
     E(S, '국어·영어 시작, 영어 시작 진단 이틀', '국어·영어 시작', 'start');
     E(subjStart.math, '수학 시작', '수학 시작', 'start');
-    E(subjStart.sci, '과학과 사회 시작', '과학·사회 시작', 'start');
-    E(base + 28, '다섯 과목 모두 제 순서로, 영어는 하루 90분에서 60분으로', '다섯 과목 완성', 'start');
+    E(subjStart.sci, '과학과 사회 시작' + (subjStart.sci === base + 28 ? ', 영어는 하루 90분에서 60분으로' : ''), '과학·사회 시작', 'start');
+    if (subjStart.sci !== base + 28) E(base + 28, '다섯 과목 모두 제 순서로, 영어는 하루 90분에서 60분으로', '다섯 과목 완성', 'start');
     let allN = 0;
     Object.keys(sat).map(Number).sort((a, b) => a - b).forEach(x => {
       if (sat[x] === 'all') { allN++; E(x, allN === 1 ? '첫 전 과목 모의고사' : '전 과목 모의고사', allN === 1 ? '첫 모의고사' : '', 'exam'); }
@@ -234,6 +242,7 @@
       E(JUN, '6월 모의평가 (공고 전, 예정)', '6월 모의평가', 'exam');
       E(AUG, '하반기 모의평가 (공고 전, 예정)', '하반기 모의평가', 'exam');
     }
+    if (c.history) E(n(c.history.시작), '한국사 30일 속성 인강 시작. ' + md(n(c.history.끝)) + '까지 평일 저녁마다', '', 'turn');
     E(E3, '다섯 과목 모두 마지막 단계로, 모의고사는 매주', '매주 실전', 'start');
     E(D42, '수능 6주 전: 영어 새 단어는 지문에서 만난 것만 하루 5개까지', '', 'turn');
     E(D28, '수능 4주 전: 운영 카드 숫자 고정', '운영 카드 고정', 'turn');
