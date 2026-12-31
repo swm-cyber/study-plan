@@ -54,7 +54,7 @@ h3{font-size:16px;font-weight:700;margin:26px 0 8px}
 .nm em{font-style:normal;font-size:13px;line-height:22px;padding:0 8px;border-radius:7px;background:var(--ink);color:var(--bg)}
 .am{font-weight:600;margin-top:2px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.how{min-height:44px;color:var(--mut);font-size:14px;text-align:left}
-.st{color:var(--mut);font-size:15px;margin-top:4px}.st li{padding:2px 0 2px 22px;position:relative;counter-increment:s}.st{counter-reset:s}.st li::before{content:counter(s) ".";position:absolute;left:0;font-weight:600}.one{color:var(--mut);font-size:15px}
+.st{color:var(--mut);font-size:15px;margin-top:4px}.st li{padding:2px 0 2px 22px;position:relative;counter-increment:s}.st{counter-reset:s}.st li::before{content:counter(s) ".";position:absolute;left:0;font-weight:600}.one,.why{color:var(--mut);font-size:15px}.why{margin-top:6px}.why b{color:var(--ink);font-weight:700;margin-right:4px}.ex{color:var(--mut);font-size:15px}.ex li{padding:2px 0 2px 22px;position:relative}.ex li::before{content:"";position:absolute;left:4px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--mut)}
 .ck{display:flex;gap:6px;margin-left:auto}.ck button{height:44px;padding:0 13px;border-radius:13px;background:var(--tile);font-size:15px;font-weight:600;color:var(--mut);white-space:nowrap}
 .ck .on[data-v="1"]{background:var(--ink);color:var(--bg)}.ck .on[data-v="2"]{background:#e08a00;color:#1c1100}
 .tl .rec{background:var(--recb);border:3px double var(--rec);border-radius:16px;padding:12px;margin:6px 0}.rec+li{border-top:0}.rec .nm,.rec time{color:var(--rec)}.rec .ck button:not(.on){background:var(--bg)}
@@ -64,7 +64,7 @@ a{color:inherit}.nm i{font-style:normal;font-size:13px;font-weight:500;color:var
 .eb{min-height:44px;padding:0 16px;border-radius:14px;background:var(--tile);font-weight:600;margin-bottom:12px}.eb.on{background:var(--ink);color:var(--bg)}.side .eb{margin:10px 0 0}
 .tl>.ed{display:block}.f{display:flex;align-items:center;gap:8px}.f .nm{flex:1}.f button{min-height:44px;padding:0 12px;border-radius:13px;background:var(--tile);font-size:15px;font-weight:600;white-space:nowrap;flex:none}.f select{flex:1}.out .nm{opacity:.45;text-decoration:line-through}
 input,select{font:inherit;font-size:16px;color:inherit;letter-spacing:inherit;border:0;border-radius:13px;background:var(--tile);height:44px;padding:0 12px;-webkit-appearance:none;appearance:none}input[type=text],input[type=password]{width:100%;margin-top:8px}input[type=time]{width:118px;flex:none;font-weight:600;text-align:left}input::-webkit-calendar-picker-indicator{display:none}input::-webkit-date-and-time-value{text-align:left}input::placeholder{color:var(--mut)}input:disabled{opacity:.45}
-.big.sub{background:var(--tile);color:var(--ink)}.how3{counter-reset:s}.how3>li{counter-increment:s;padding:14px 0 14px 34px;position:relative;border-top:1px solid var(--line)}.how3>li:first-child{border-top:0}.how3>li::before{content:counter(s);position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;line-height:24px;text-align:center}.how3 a{font-weight:700;display:inline-block;padding:10px 0;margin:-10px 0}.how3 ul{color:var(--mut);font-size:15px}.how3 ul li{padding:2px 0 2px 14px;position:relative}.how3 ul li::before{content:"";position:absolute;left:1px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--mut)}.how3 p{color:var(--mut);font-size:15px}#msg{color:var(--rec);font-weight:600;margin-top:6px}
+.big.sub{background:var(--tile);color:var(--ink)}.how3{counter-reset:s}.how3>li{counter-increment:s;padding:14px 0 14px 34px;position:relative;border-top:1px solid var(--line)}.how3>li:first-child{border-top:0}.how3>li::before{content:counter(s);position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;line-height:24px;text-align:center}.how3 a{font-weight:700;display:inline-block;padding:10px 0;margin:-10px 0}.how3 ul{color:var(--mut);font-size:15px}.how3 ul li{padding:2px 0 2px 14px;position:relative}.how3 ul li::before{content:"";position:absolute;left:1px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--mut)}.how3 p{color:var(--mut);font-size:15px}#msg{white-space:pre-line;color:var(--rec);font-weight:600;margin-top:6px}
 textarea{width:100%;min-height:76px;border:0;border-radius:16px;background:var(--tile);padding:12px 16px;font-size:16px;resize:vertical;display:block}textarea::placeholder{color:var(--mut)}
 .big{width:100%;min-height:52px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;margin-top:10px}
 /* 주 */
@@ -103,7 +103,7 @@ const P = window.Plan, { md, iso, dow, DOW, SUBJ } = P, $ = s => document.queryS
 const h = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const str = v => typeof v === 'string' ? v : '';
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('저장하지 못했어요. 기기 저장 공간을 확인해 주세요.'); return false; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('기기 저장 공간이 모자라서 저장하지 못했어요.'); return false; } };
 // 새벽 4시까지는 전날로 본다 (학습 노트와 같다)
 const realToday = () => { const d = new Date(Date.now() - 4 * 36e5); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
 
@@ -137,12 +137,13 @@ const isTime = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(str(t)), late0 = t => mm(t)
 const wkey = x => p.weekInfo(p.week(x)).key, dayRec = x => (rec.날짜 || {})[iso(x)] || {}, weekBase = (k, id) => str((((rec.주차 || {})[k] || {}).분량 || {})[id]);
 const canCheck = b => !b.quiet && b.id !== 'school', canDrop = b => b.id === 'school' || (!b.quiet && !(b.recall && !b.weekly));
 const val = (x, id) => { const v = get(`표시/${iso(x)}/${id}`); return v === 0 || v === 1 || v === 2 ? v : (dayRec(x).한것 || []).includes(id) ? 1 : 0; };
+const sent = t => h(t).replace(/\. /g, '.<br>'); // 문장마다 줄을 바꾼다
 const lines = t => str(t).split('\n').map(h).join('<br>');
 // Claude 계획에서 그 칸의 글
 function base(x, b) {
   const own = str((dayRec(x).분량 || {})[b.id]); if (own || b.weekly || b.my) return own;
   const turn = b.id === 'math' || b.id === 'lec' ? p.mathToday(x) : '', wk = weekBase(wkey(x), b.id);
-  return turn || (wk ? '이번 주: ' + wk : '');
+  return turn || (wk ? '이번 주에 ' + wk : '');
 }
 // 보여 줄 글. 내가 적은 것이 늘 먼저다
 function info(x, b) {
@@ -150,7 +151,7 @@ function info(x, b) {
   const o = base(x, b), m = Object(get(`분량/${iso(x)}/${b.id}`)), t = str(m.글);
   if (t && t !== o) return { t, mine: true, base: o, moved: !!o && o !== str(m.원래) };
   const k = wkey(x), w = str(Object(get(`주/${k}/${b.id}`)).글);
-  if (w && !b.weekly && w !== weekBase(k, b.id)) return { t: '이번 주: ' + w, mine: true };
+  if (w && !b.weekly && w !== weekBase(k, b.id)) return { t: '이번 주에 ' + w, mine: true };
   return { t: o };
 }
 // 그날 꼭 집어 적힌 분량 (한 주 치 말고)
@@ -206,10 +207,10 @@ function changed(x) {
 }
 function row(b) {
   const s = subjOf(b), v = val(X, b.id), a = info(X, b), key = iso(X) + b.id, on = open.has(key), d = new Date(), t = d.getHours() * 60 + d.getMinutes();
-  const now = X === T && b.end && !b.quiet && t >= mm(b.at) && t < (mm(b.end) || 1440), one = b.steps.length === 1 && !(b.quiet && b.id !== 'buf'), how = b.steps.length > 1, ck = canCheck(b) && X <= T;
+  const now = X === T && b.end && !b.quiet && t >= mm(b.at) && t < (mm(b.end) || 1440), one = b.steps.length === 1 && !(b.ex || []).length && !(b.quiet && b.id !== 'buf'), how = b.steps.length + (b.ex || []).length > 1, ck = canCheck(b) && X <= T;
   const gone = get(`옮김/${iso(X)}/${b.id}`), mv = gone || (v === 2 && !b.weekly && X < p.CS && (b.my ? b.글 : exact(X, b)));
   return `<li class="${[s, b.recall && !b.weekly ? 'rec' : '', b.quiet ? 'q' : '', v === 1 ? 'done' : ''].join(' ')}"><time>${b.at}${b.end && !b.quiet ? `<small>~${b.end}</small>` : ''}</time>
-<div><p class="nm">${tag(b)}${now ? '<em>지금</em>' : ''}${a.mine ? '<i>내가 적음</i>' : ''}</p>${b.top ? `<p class="am">${h(b.top)}</p>` : ''}${(a.t || b.sum) && !(b.my && !s) ? `<p class="am">${h(a.t || b.sum)}</p>` : ''}${a.moved ? `<p class="one">Claude가 이 칸을 이렇게 바꿨어요.<br>${h(a.base)}</p><button class="how lk" data-back="${b.id}">Claude 계획으로 바꾸기</button>` : ''}${one ? `<p class="one">${h(b.steps[0])}</p>` : ''}${how || ck ? `<div class="row">${how ? `<button class="how" data-open="${key}" aria-expanded="${on}">${on ? '접기' : '하는 순서 보기'}</button>` : ''}${ck ? `<div class="ck" data-id="${b.id}"><button data-v="1" class="${v === 1 ? 'on' : ''}" aria-pressed="${v === 1}">완료</button><button data-v="2" class="${v === 2 ? 'on' : ''}" aria-pressed="${v === 2}">미완료</button></div>` : ''}</div>` : ''}${mv ? `<button class="mv" data-move="${b.id}">${gone ? '다음 날로 옮겼어요. 되돌리기' : '다음 날로 옮기기'}</button>` : ''}${how && on ? `<ol class="st">${b.steps.map(z => `<li>${h(z)}</li>`).join('')}</ol>` : ''}</div></li>`;
+<div><p class="nm">${tag(b)}${now ? '<em>지금</em>' : ''}${a.mine ? '<i>내가 적음</i>' : ''}</p>${b.top ? `<p class="am">${h(b.top)}</p>` : ''}${(a.t || b.sum) && !(b.my && !s) ? `<p class="am">${h(a.t || b.sum)}</p>` : ''}${a.moved ? `<p class="one">Claude가 이 칸을 이렇게 바꿨어요.<br>${h(a.base)}</p><button class="how lk" data-back="${b.id}">Claude 계획으로 바꾸기</button>` : ''}${one ? `<p class="one">${sent(b.steps[0])}</p>` : ''}${how || ck ? `<div class="row">${how ? `<button class="how" data-open="${key}" aria-expanded="${on}">${on ? '접기' : '하는 순서 보기'}</button>` : ''}${ck ? `<div class="ck" data-id="${b.id}"><button data-v="1" class="${v === 1 ? 'on' : ''}" aria-pressed="${v === 1}">완료</button><button data-v="2" class="${v === 2 ? 'on' : ''}" aria-pressed="${v === 2}">미완료</button></div>` : ''}</div>` : ''}${mv ? `<button class="mv" data-move="${b.id}">${gone ? '다음 날로 옮겼어요. 되돌리기' : '다음 날로 옮기기'}</button>` : ''}${how && on ? `${b.why ? `<p class="why"><b>이유</b> ${h(b.why)}</p>` : ''}<ol class="st">${b.steps.map(z => `<li>${sent(z)}</li>`).join('')}</ol>${(b.ex || []).length ? `<p class="why"><b>예외와 참고</b></p><ul class="ex">${b.ex.map(z => `<li>${sent(z)}</li>`).join('')}</ul>` : ''}` : ''}</div></li>`;
 }
 function editRow(b) {
   const s = subjOf(b), a = info(X, b);
@@ -224,15 +225,15 @@ function dayView() {
   const list = edit ? bs.filter(b => !b.quiet || b.id === 'school') : bs;
   return `<div class="head"><h2>${md(X)} ${DOW[dow(X)]}요일<small>${wk.w}주차</small></h2><div class="arr"><button data-go="-1" aria-label="전날"${X <= p.S ? ' disabled' : ''}>‹</button>${X !== T && started() ? '<button data-go="0">오늘</button>' : ''}<button data-go="1" aria-label="다음 날"${X >= p.CS ? ' disabled' : ''}>›</button></div></div>
 ${editBtn('계획 고치기')}
-<div class="cols"><section>${edit ? '<p class="mut">적는 대로 저장돼요.<br>칸을 비우면 원래 계획으로 돌아가요.</p>' : changed(X) + nudge()}${ev.length && !off ? `<div class="tile">${ev.map(e => `<p><b>${h(e.t)}</b></p>`).join('')}</div>` : ''}${r.메모 ? `<div class="tile">${h(r.메모)}</div>` : ''}
+<div class="cols"><section>${edit ? '<p class="mut">적는 대로 저장돼요.<br>칸을 비우면 원래 계획으로 돌아가요.</p>' : changed(X) + nudge()}${ev.length && !off ? `<div class="tile">${ev.map(e => `<p><b>${sent(e.t)}</b></p>`).join('')}</div>` : ''}${r.메모 ? `<div class="tile">${h(r.메모)}</div>` : ''}
 ${off ? `<p class="tile">쉬는 날이에요. 백지 복습도 없어요.${mine ? '<br>이날 분량은 다음 날부터 하루씩 밀렸어요.' : ''}</p>` : ''}${list.length ? `<ol class="tl">${list.map(edit ? editRow : row).join('')}</ol>` : ''}
 ${edit ? `<button class="big" data-add>할 일 더하기</button>${X > p.S && X < p.CS && (!off || mine) ? `<button class="big sub" data-rest>${off ? '쉬는 날 취소하기' : '이날은 쉬기'}</button>` : ''}`
-    : X <= T && !off ? `<h3>${key() ? '메모' : 'Claude에게 남길 말'}</h3><textarea id="memo" data-f="memo" maxlength="2000" placeholder="예: 수학은 Theme 3까지 했어요">${h(str(get('메모/' + iso(X))))}</textarea><button class="big ${key() ? 'sub' : ''}" id="copy">${what} 복사하기</button><p class="mut" style="margin-top:8px">${key() ? 'Claude가 GitHub에서 알아서 읽어요.<br>바로 물어보고 싶을 때만 복사해서 채팅에 붙여 넣어요.' : '복사해서 Claude 채팅에 붙여 넣어 주세요.<br>Claude가 다음 날 계획에 반영해요.'}</p>` : ''}</section>
+    : X <= T && !off ? `<h3>${key() ? '메모' : 'Claude에게 남길 말'}</h3><textarea id="memo" data-f="memo" maxlength="2000" placeholder="예: 수학은 Theme 3까지 했어요">${h(str(get('메모/' + iso(X))))}</textarea><button class="big ${key() ? 'sub' : ''}" id="copy">${what} 복사하기</button><p class="mut" style="margin-top:8px">${key() ? 'Claude가 GitHub에서 알아서 읽어요.<br>바로 물어보고 싶을 때만 복사해요.<br>복사한 글은 Claude 채팅에 붙여 넣어요.' : '<b>이유</b> 결과를 보내면 Claude가 다음 날 계획에 반영해요.<br>1. 위 단추를 눌러 복사해요.<br>2. Claude 채팅에 붙여 넣어요.'}</p>` : ''}</section>
 <aside class="side">${amt ? `<h3>${wk.w}주차 분량</h3>${amt}` : ''}${next.length ? `<h3>다가오는 일정</h3>${events(next)}` : ''}</aside></div>`;
 }
 const WS = ['kor', 'math', 'lec', 'eng', 'sci', 'soc'], wname = s => s === 'lec' ? '수학 강의' : SUBJ[s], wtext = (k, s) => str(Object(get(`주/${k}/${s}`)).글) || weekBase(k, s);
 const amounts = wk => { const o = WS.filter(s => wtext(wk.key, s)); return o.length ? `<ul class="amt">${o.map(s => `<li class="${s === 'lec' ? 'math' : s}"><span class="tag">${wname(s)}</span><span>${h(wtext(wk.key, s))}</span></li>`).join('')}</ul>` : ''; };
-const events = l => `<ul class="ev">${l.map(e => `<li><b>${md(e.x)} ${DOW[dow(e.x)]}</b><span>${h(e.t)}</span></li>`).join('')}</ul>`;
+const events = l => `<ul class="ev">${l.map(e => `<li><b>${md(e.x)} ${DOW[dow(e.x)]}</b><span>${sent(e.t)}</span></li>`).join('')}</ul>`;
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l5 5 9-11"/></svg>';
 const has = i => { const v = get('준비/' + i.이름); return typeof v === 'boolean' ? v : !!i.했나; };
 const prepList = () => `<ul class="pr">${[...(rec.준비 || [])].map((i, n) => [i, n]).sort((a, b) => has(a[0]) - has(b[0])).map(([i, n]) => `<li><button data-got="${n}" aria-pressed="${has(i)}"><i>${TICK}</i><div><b>${h(i.이름)}</b><span>${lines(i.설명)}</span></div></button></li>`).join('')}</ul>`;
@@ -244,7 +245,7 @@ function weekView() {
   const amt = amounts(i), r = (rec.주차 || {})[i.key] || {}, can = WS.filter(s => i.b >= p.subjStart[s === 'lec' ? 'math' : s] && (s !== 'lec' || days.some(x => p.blocks(x).some(b => b.id === 'lec'))));
   return `<div class="head"><h2>${W}주차<small>${md(i.a)}~${md(i.b)}</small></h2><div class="arr"><button data-wk="-1" aria-label="지난주"${W <= 1 ? ' disabled' : ''}>‹</button><button data-wk="1" aria-label="다음 주"${W >= p.lastWeek ? ' disabled' : ''}>›</button></div></div>
 ${editBtn('이번 주 분량 고치기')}
-<div class="cols"><section>${edit ? `<p class="mut">적는 대로 저장돼요.<br>분량이 따로 없는 날마다 이 글이 보여요.<br>칸을 비우면 원래 계획으로 돌아가요.</p><ul class="tl">${can.map(s => `<li class="ed ${s === 'lec' ? 'math' : s}"><p class="nm"><span class="tag">${wname(s)}</span></p><input type="text" data-f="week" data-k="${s}" value="${h(wtext(i.key, s))}" placeholder="이 주에 할 것" aria-label="${wname(s)} 한 주 분량" maxlength="200"></li>`).join('')}</ul>` : `<div class="tile"><b>${h(i.title)}</b><ul>${i.notes.map(t => `<li>${h(t)}</li>`).join('')}</ul></div>${r.메모 ? `<div class="tile">${h(r.메모)}</div>` : ''}${amt ? `<h3>이번 주 분량</h3>${amt}` : '<p class="mut" style="margin-top:14px">과목별 분량은 아직 없어요.<br>이 주가 가까워지면 Claude가 진도를 보고 넣어요.<br>직접 적어도 돼요.</p>'}`}</section>
+<div class="cols"><section>${edit ? `<p class="mut">적는 대로 저장돼요.<br>분량이 따로 없는 날마다 이 글이 보여요.<br>칸을 비우면 원래 계획으로 돌아가요.</p><ul class="tl">${can.map(s => `<li class="ed ${s === 'lec' ? 'math' : s}"><p class="nm"><span class="tag">${wname(s)}</span></p><input type="text" data-f="week" data-k="${s}" value="${h(wtext(i.key, s))}" placeholder="이 주에 할 것" aria-label="${wname(s)} 한 주 분량" maxlength="200"></li>`).join('')}</ul>` : `<div class="tile"><b>${h(i.title)}</b><ul>${i.notes.map(t => `<li>${sent(t)}</li>`).join('')}</ul></div>${r.메모 ? `<div class="tile">${h(r.메모)}</div>` : ''}${amt ? `<h3>이번 주 분량</h3>${amt}` : '<p class="mut" style="margin-top:14px">과목별 분량은 아직 없어요.<br>이 주가 가까워지면 Claude가 진도를 보고 넣어요.<br>직접 적어도 돼요.</p>'}`}</section>
 <aside class="side"><h3>날마다</h3><ul class="dl">${days.map(x => `<li class="${dow(x) === 0 ? 'sun' : ''}"><button data-day="${x}" class="${x === T ? 'now' : ''}"><b>${md(x)}</b><i>${DOW[dow(x)]}</i><span>${h(dayName(x))}</span><em>${count(x)}</em></button></li>`).join('')}</ul></aside></div>`;
 }
 const SHORT = { all: '모의고사', full: '모의고사', eng: '영어모고', review: '정리', csat: '수능', off: '쉼' };
@@ -269,7 +270,15 @@ function bookView() {
 const REPO = 'swm-cyber/study-plan-data', FILE = 'record.json', KEY = 'study-plan-key', DONE = 'study-plan-sync';
 const key = () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } };
 let busy = false, again = false, dirty = false, wait, fail = '', done = +read(DONE) || 0;
-const FAIL = { net: '아직 GitHub에 못 올렸어요. 인터넷이 되면 다시 올려요.', key: '토큰이 맞지 않거나 지워졌어요. 토큰을 새로 만들어 다시 연결해 주세요.', perm: '저장소에 쓸 수 없어요. 토큰을 만들 때 study-plan-data를 골랐는지 확인해 주세요.', open: '저장소가 공개로 되어 있어서 올리지 않았어요. 비공개로 바꾼 다음 다시 연결해 주세요.', file: 'GitHub에 있는 기록을 읽지 못했어요. Claude에게 알려 주세요.', full: '기기 저장 공간이 모자라서 GitHub 기록을 받지 못했어요.' };
+// 첫 글은 이유, 그 뒤는 할 일
+const FAIL = { net: ['인터넷이 없어서 아직 GitHub에 못 올렸어요. 인터넷이 되면 앱이 다시 올려요.'],
+  key: ['토큰이 맞지 않거나 지워졌어요.', '연결 끊기를 눌러요.', '토큰을 새로 만들어요.', '새 토큰을 붙여 넣어요.', '연결하기를 눌러요.'],
+  perm: ['이 토큰으로는 study-plan-data에 저장할 수 없어요.', 'GitHub에서 토큰 설정을 열어요.', 'study-plan-data를 골라요.', '여기에서 지금 저장하기를 눌러요.'],
+  open: ['저장소가 공개라서 올리지 않았어요.', 'GitHub에서 study-plan-data를 비공개로 바꿔요.', '여기로 돌아와 다시 저장해요.'],
+  file: ['GitHub에 있는 기록을 읽지 못했어요.', 'Claude에게 알려 주세요.'],
+  full: ['기기 저장 공간이 모자라서 GitHub 기록을 받지 못했어요.', '기기 저장 공간을 비워요.', '여기에서 지금 저장하기를 눌러요.'] };
+// 할 일이 있는 알림: 짧은 제목, 이유, 번호를 붙인 할 일
+const failTile = (k, more) => `<div class="tile"><b>${k === 'net' ? '아직 저장하지 못했어요' : 'GitHub에 저장하지 못했어요'}</b><p id="sync" class="why"><b>이유</b> ${sent(FAIL[k][0])}</p>${FAIL[k].length > 1 ? `<ol class="st">${FAIL[k].slice(1).map(t => `<li>${h(t)}</li>`).join('')}</ol>` : ''}${more || ''}</div>`;
 async function api(path, opt, k) {
   let r; const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
   try { r = await fetch('https://api.github.com/repos/' + REPO + path, { cache: 'no-store', signal: stop.signal, ...opt, headers: { Accept: 'application/vnd.github.' + (opt && opt.raw ? 'raw+json' : 'json'), Authorization: 'Bearer ' + (k || key()) } }); } catch { throw 'net'; } finally { clearTimeout(t); }
@@ -307,13 +316,13 @@ async function sync() {
 }
 function touch() { dirty = true; if (!key()) return; clearTimeout(wait); wait = setTimeout(sync, 2500); status(); }
 const when = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-const syncText = () => fail ? FAIL[fail] : busy || dirty ? 'GitHub에 저장하는 중이에요.' : done ? `GitHub에 ${when(done)}에 저장했어요.` : 'GitHub에 연결했어요.';
+const syncText = () => fail ? FAIL[fail][0] : busy || dirty ? 'GitHub에 저장하는 중이에요.' : done ? `GitHub에 ${when(done)}에 저장했어요.` : 'GitHub에 연결했어요.';
 const hasMine = () => Object.keys(data).some(k => !k.startsWith('준비/') && data[k][0]), BACK = 'study-plan-backup';
-const nudge = () => !key() && hasMine() && Date.now() - (+read(BACK) || 0) > 7 * 864e5 ? '<div class="tile"><b>적은 것이 이 기기에만 있어요</b><p>GitHub에 연결하거나 백업 파일을 저장해 두세요.</p><button class="how lk" data-tab="data">저장 방법 보기</button></div>' : fail && key() && fail !== 'net' ? `<div class="tile"><b>GitHub에 저장하지 못했어요</b><p>${FAIL[fail]}</p><button class="how lk" data-tab="data">저장 화면 열기</button></div>` : '';
+const nudge = () => !key() && hasMine() && Date.now() - (+read(BACK) || 0) > 7 * 864e5 ? '<div class="tile"><b>적은 것이 이 기기에만 있어요</b><p>GitHub에 연결하거나 백업 파일을 저장해 두세요.</p><button class="how lk" data-tab="data">저장 방법 보기</button></div>' : fail && key() && fail !== 'net' ? failTile(fail, '<button class="how lk" data-tab="data">저장 화면 열기</button>') : '';
 function dataView() {
   const on = !!key(), b = +read(BACK) || 0;
-  return `<div class="head"><h2>저장과 백업</h2></div><div class="cols"><section>${on ? `<div class="tile"><b>GitHub에 연결됐어요</b><p id="sync">${syncText()}</p></div><p class="mut" style="margin-top:10px">적은 것은 비공개 저장소에 저장돼요.<br>Claude가 아침에 읽고 계획에 반영해요.<br>아이폰과 아이패드를 둘 다 연결하면 같은 계획이 보여요.</p><button class="big" id="now">지금 저장하기</button><button class="big sub" id="cut">연결 끊기</button>`
-    : `<p class="tile">지금은 적은 것이 이 기기에만 저장돼요.<br>GitHub에 연결하면 Claude가 적은 것을 읽을 수 있어요.<br>다른 기기에서도 같은 계획이 보여요.</p><h3>GitHub에 연결하기</h3><ol class="how3">
+  return `<div class="head"><h2>저장과 백업</h2></div><div class="cols"><section>${on ? `${fail ? failTile(fail) : `<div class="tile"><b>GitHub에 연결됐어요</b><p id="sync">${syncText()}</p></div>`}<p class="mut" style="margin-top:10px">적은 것은 비공개 저장소에 저장돼요.<br>Claude가 아침에 읽고 계획에 반영해요.<br>아이폰과 아이패드를 둘 다 연결하면 같은 계획이 보여요.</p><button class="big" id="now">지금 저장하기</button><button class="big sub" id="cut">연결 끊기</button>`
+    : `<p class="tile">지금은 적은 것이 이 기기에만 저장돼요.<br>GitHub에 연결하면 다른 기기에서도 같은 계획이 보여요.</p><h3>GitHub에 연결하기</h3><p class="why"><b>이유</b> 연결해야 Claude가 적은 것을 읽을 수 있어요.</p><ol class="how3">
 <li><a href="https://github.com/new?owner=swm-cyber&name=study-plan-data&visibility=private" target="_blank" rel="noopener">비공개 저장소 만들기</a><ul><li>Private으로 되어 있는지 봐요.</li><li>Create repository를 눌러요.</li></ul></li>
 <li><a href="https://github.com/settings/personal-access-tokens/new?name=study-plan-app&target_name=swm-cyber&expires_in=none&contents=write" target="_blank" rel="noopener">토큰 만들기</a><ul><li>Expiration이 No expiration인지 봐요.</li><li>Repository access에서 Only select repositories를 눌러요.</li><li>study-plan-data를 골라요.</li><li>맨 아래 Generate token을 눌러요.</li></ul></li>
 <li><b>토큰 붙여 넣기</b><ul><li>github_pat_으로 시작하는 글을 복사해요.</li><li>여기에 붙여 넣어요. 채팅에는 붙이지 마세요.</li><li>연결하기를 눌러요.</li></ul><input type="password" id="pat" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_" aria-label="토큰"><p id="msg" role="alert"></p><button class="big" id="link">연결하기</button></li></ol>`}</section>
@@ -323,13 +332,13 @@ async function connect() {
   const k = $('#pat').value.trim(), say = t => { const e = $('#msg'); if (e) e.textContent = t; };
   if (!/^github_pat_\w{20,}$/.test(k)) return say('github_pat_으로 시작하는 글을 처음부터 끝까지 붙여 넣어 주세요.');
   say('확인하는 중이에요.');
-  try { const r = await api('', {}, k); if (!r.ok) throw 'none'; if ((await r.json()).private !== true) throw 'open'; } catch (e) { return say(e === 'none' ? '토큰은 맞지만 study-plan-data를 고르지 않았어요. 토큰 설정에서 study-plan-data를 고르고 다시 눌러 주세요.' : e === 'net' ? '인터넷에 연결하지 못했어요. 다시 눌러 주세요.' : e === 'open' ? FAIL.open : '토큰이 맞지 않아요. 다시 복사해서 붙여 넣어 주세요.'); }
+  try { const r = await api('', {}, k); if (!r.ok) throw 'none'; if ((await r.json()).private !== true) throw 'open'; } catch (e) { return say(e === 'none' ? '토큰은 맞지만 study-plan-data를 고르지 않았어요.\n1. 토큰 설정에서 study-plan-data를 골라요.\n2. 연결하기를 다시 눌러요.' : e === 'net' ? '인터넷에 연결하지 못했어요.\n인터넷을 켜고 연결하기를 다시 눌러 주세요.' : e === 'open' ? '저장소가 공개라서 연결하지 않았어요.\n1. GitHub에서 study-plan-data를 비공개로 바꿔요.\n2. 연결하기를 다시 눌러요.' : '토큰이 맞지 않아요.\n1. 토큰을 다시 복사해요.\n2. 여기에 붙여 넣어요.\n3. 연결하기를 눌러요.'); }
   try { localStorage.setItem(KEY, k); } catch { return say('기기에 저장하지 못했어요.'); }
-  fail = ''; done = 0; await sync(); draw(); if (!fail) toast('연결했어요. 이제 저절로 저장돼요.');
+  fail = ''; done = 0; await sync(); draw(); if (!fail) toast('이제 적은 것이 GitHub에 저절로 저장돼요.');
 }
 async function backup() {
   const d = new Date(), z = n => String(n).padStart(2, '0'), f = new File([pack()], `학습계획_백업_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`, { type: 'application/json' });
-  if ((navigator.standalone || /iPad|iPhone/.test(navigator.userAgent)) && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; return toast('저장하지 못했어요. 한 번 더 눌러 주세요.'); } }
+  if ((navigator.standalone || /iPad|iPhone/.test(navigator.userAgent)) && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; return toast('저장하지 못했으니 한 번 더 눌러 주세요.'); } }
   else { const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 9000); }
   save(BACK, Date.now()); draw(true);
 }
@@ -340,11 +349,13 @@ async function restore(f) {
 
 const VIEW = { day: dayView, week: weekView, month: monthView, book: bookView, data: dataView };
 function status() {
-  if (!p) return; const u = rec.갱신, e = $('#sync'); if (e) e.textContent = syncText();
+  if (!p) return; if (tab === 'data' && key() && shown !== fail && !typing()) return draw(true);
+  const u = rec.갱신, e = $('#sync'); if (e && !fail) e.textContent = syncText();
   $('#foot').textContent = ['백지 복습과 자는 시각은 꼭 지켜요.', '나머지 시각은 제안이에요. 밀리면 순서대로 이어 가요.', u ? 'Claude가 ' + md(P.n(u.때.slice(0, 10))) + ' ' + u.때.slice(11, 16) + '에 마지막으로 확인했어요.' : '', key() ? syncText() : ''].filter(Boolean).join('\n');
 }
+let shown = '';
 function draw(keep) {
-  if (!p) return; late = false;
+  if (!p) return; late = false; shown = fail;
   const l = p.CS - T; $('#dday').textContent = l > 0 ? '수능까지 ' + l + '일' : l === 0 ? '오늘 수능' : '수능이 끝났어요';
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   const y = scrollY; $('#main').innerHTML = VIEW[tab](); scrollTo(0, keep ? y : 0); status();
@@ -370,7 +381,7 @@ function sameApp() {
 function home() { T = realToday(); X = T < p.S ? T : clampDay(T); W = Math.max(1, Math.min(p.week(clampDay(T)), p.lastWeek)); const i = months.findIndex(m => m.key === iso(clampDay(T)).slice(0, 7)); M = i < 0 ? 0 : i; }
 async function refresh() {
   try { const r = await fetch('plan.json', { cache: 'no-cache' }); if (!r.ok) throw 0; const t = await r.text(); use(t); try { localStorage.setItem('study-plan-last', t); } catch {} try { sameApp(); } catch {} }
-  catch { if (!p) $('#main').innerHTML = '<p class="tile">계획을 불러오지 못했어요. 인터넷을 켜고 앱을 다시 열어 주세요.</p>'; }
+  catch { if (!p) $('#main').innerHTML = '<p class="tile">계획을 불러오지 못했어요.<br>1. 인터넷을 켜요.<br>2. 앱을 다시 열어요.</p>'; }
 }
 let tt; const toast = s => { const e = $('#toast'); e.textContent = s; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, 2800); };
 function result() {
@@ -402,10 +413,10 @@ document.addEventListener('click', async e => {
   else if (d.move) { move(d.move); draw(true); }
   else if ('rest' in d) { rest(); draw(); }
   else if ('add' in d) { const id = 'my' + Date.now().toString(36); if (put(`더함/${day}/${id}`, { 글: '', 과목: '', 시각: '' })) { draw(true); const f = $(`[data-f=mytext][data-k=${id}]`); if (f) f.focus(); } }
-  else if (b.id === 'copy') toast(await copy(result()) ? '복사했어요. Claude 채팅에 붙여 넣어 주세요.' : '복사하지 못했어요. 한 번 더 눌러 주세요.');
+  else if (b.id === 'copy') toast(await copy(result()) ? '복사한 글을 Claude 채팅에 붙여 넣어 주세요.' : '복사하지 못했으니 한 번 더 눌러 주세요.');
   else if (b.id === 'link') { b.disabled = true; await connect(); b.disabled = false; }
   else if (b.id === 'now') { fail = ''; await sync(); draw(true); }
-  else if (b.id === 'cut') { try { localStorage.removeItem(KEY); localStorage.removeItem(DONE); } catch {} fail = ''; done = 0; draw(true); toast('연결을 끊었어요. 적은 것은 그대로 있어요.'); }
+  else if (b.id === 'cut') { try { localStorage.removeItem(KEY); localStorage.removeItem(DONE); } catch {} fail = ''; done = 0; draw(true); toast('연결을 끊었고, 적은 것은 그대로 있어요.'); }
   else if (b.id === 'backup') backup();
   else if (b.id === 'restore') $('#file').click();
 });
